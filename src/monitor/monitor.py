@@ -1,5 +1,5 @@
 """This module defines a `MonitorTask` class for monitoring metrics on a host."""
-import time
+import asyncio
 import psutil
 
 
@@ -21,11 +21,11 @@ class MonitorTask:
         self.num_cores = psutil.cpu_count(logical=False)
         self.cpu_percent = [0] * self.num_cores
 
-    def monitor(self):
+    async def monitor(self):
         """Continuously monitor and store the result in an attribute."""
         while True:
             self.cpu_percent = psutil.cpu_percent(percpu=True)
-            time.sleep(self.interval)
+            await asyncio.sleep(self.interval)
 
     def __str__(self) -> str:
         return f"MonitorTask(interval = {self.interval})"

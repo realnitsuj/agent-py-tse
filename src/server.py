@@ -86,6 +86,7 @@ def create_app() -> FastAPI:
     config = get_config()
     # Monitoring thread to fetch metrics
     monitortask = MonitorTask()
+    asyncio.create_task(monitortask.monitor())
     # API
     fastapi = FastAPI(
         title=config.title,
