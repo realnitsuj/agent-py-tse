@@ -6,28 +6,25 @@ from monitor import MonitorTask
 
 
 # Controller class to fetch cpu values from monitoring task
-class CpuService:
+class DiskService:
     """
-    Controller class to fetch CPU values from a monitoring task.
+    Controller class to fetch disk R/W values from a monitoring task.
     """
 
     def __init__(self):
         ...
 
-    async def get_cpu(self, monitor_task: MonitorTask) -> List[Cpu]:
+    async def get_disk(self, monitor_task: MonitorTask) -> Disk:
         """
-        Get CPU values from the provided monitoring task and return them as a list of Cpu objects.
+        Get disk values from the provided monitoring task.
 
         Args:
-            monitor_task (MonitorTask): The monitoring task to fetch CPU data from.
+            monitor_task (MonitorTask): The monitoring task to fetch disk data from.
 
         Returns:
-            List[Cpu]: A list of Cpu objects containing CPU values.
+            Disk: A Disk object containing disk values.
         """
-        cpulist = []
-        for core, usage in enumerate(monitor_task.cpu_percent):
-            cpulist.append(Cpu(id=core, usage=str(usage)))
-        return cpulist
+        return Disk(reads=monitor_task.disk_reads, writes=monitor_task.disk_writes)
 
     def __str__(self):
         return self.__class__.__name__

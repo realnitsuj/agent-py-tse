@@ -4,7 +4,7 @@ This module defines a data transfer model for a GetCpuResponseSchema.
 from pydantic import BaseModel
 
 
-class GetDiskReadsSchema(BaseModel):
+class GetDiskReadsResponseSchema(BaseModel):
     """
     Pydantic data model for the response schema representing disk reads information.
 
@@ -15,7 +15,7 @@ class GetDiskReadsSchema(BaseModel):
     number: int
 
 
-class GetDiskWritesSchema(BaseModel):
+class GetDiskWritesResponseSchema(BaseModel):
     """
     Pydantic data model for the response schema representing CPU core number.
 

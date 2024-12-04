@@ -20,8 +20,10 @@ async def get_disk_reads(request: Request) -> GetDiskReadsResponseSchema:
     """
     Route to get disk reads.
     """
-    usage = await DiskService().get_disk_reads()
-    return GetDiskReadsResponseSchema(usage=usage)
+    #usage = await DiskService().get_disk(request.app.state.monitortask)
+    #return GetDiskReadsResponseSchema(number=usage.reads, usage=usage)
+    return await DiskService().get_disk(request.app.state.monitortask).reads
+
 
 
 @disk_router.get(
@@ -33,5 +35,5 @@ async def get_disk_writes(request: Request) -> GetDiskWritesResponseSchema:
     """
     Route to get disk writes.
     """
-    usage = await DiskService().get_disk_writes()
-    return GetDiskWritesResponseSchema(usage=usage)
+    usage = await DiskService().get_disk(request.app.state.monitortask)
+    return GetDiskWritesResponseSchema(number=usage.writes, usage=usage)

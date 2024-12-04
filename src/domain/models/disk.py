@@ -4,7 +4,7 @@ This module defines a data model for disk information.
 from pydantic import BaseModel
 
 
-class Cpu(BaseModel):
+class Disk(BaseModel):
     """
     Pydantic data model for representing disk information.
 
