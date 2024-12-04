@@ -12,7 +12,7 @@ class RamService:
     def __init__(self):
         ...
 
-    async def get_ram(self) -> str:
+    async def get_ram(self,monitor_task: MonitorTask) -> int:
         """
         Get CPU values from the provided monitoring task and return them as a list of Cpu objects.
 
@@ -22,10 +22,8 @@ class RamService:
         Returns:
             ram: The free RAM.
         """
-        command = "free -h | grep Mem | tr -s ' ' | cut -d' ' -f4"
-        ram = subprocess.getoutput(command)
 
-        return ram
+        return RAM(usage = monitor_task.ram_usage)
 
     def __str__(self):
         return self.__class__.__name__
