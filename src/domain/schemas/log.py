@@ -1,7 +1,7 @@
 from pydantic import BaseModel
 
 # CPU data model
-class Log(BaseModel):
+class GetLogResponseSchema(BaseModel):
     """
     Pydantic data model for representing Log information.
 
