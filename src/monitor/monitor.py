@@ -9,7 +9,7 @@ class MonitorTask:
     interval: int
     cpu_percent: list[float]
     num_cores: int
-    ram_usage: int
+    ram_usage: float
 
     def __init__(self) -> None:
         """

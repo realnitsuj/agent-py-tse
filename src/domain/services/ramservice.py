@@ -14,7 +14,7 @@ class RamService:
     def __init__(self):
         ...
 
-    async def get_ram(self,monitor_task: MonitorTask) -> int:
+    async def get_ram(self,monitor_task: MonitorTask) -> Ram:
         """
         Get CPU values from the provided monitoring task and return them as a list of Cpu objects.
 

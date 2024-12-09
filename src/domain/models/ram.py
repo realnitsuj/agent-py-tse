@@ -11,4 +11,4 @@ class Ram(BaseModel):
         usage (str): The RAM usage in string format.
     """
 
-    usage: int
+    usage: float
