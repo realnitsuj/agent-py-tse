@@ -57,4 +57,4 @@ def test_get_ram_usage(fake_client):
     response = fake_client.get("/metrics/v1/ram/usage")
     # we can test types but not values because they will change at each test.
     assert response.status_code == 200
-    assert isinstance(response.json()["usage"], str)
+    assert isinstance(response.json()["usage"], float)
