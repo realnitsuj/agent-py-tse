@@ -27,7 +27,7 @@ class MonitorTask:
         """Continuously monitor and store the result in an attribute."""
         while True:
             self.cpu_percent = psutil.cpu_percent(percpu=True)
-            self.ram_usage = psutil.virtual_memory().available/(1024**3)
+            self.ram_usage = round(psutil.virtual_memory().used/(1024**3),2)
             time.sleep(self.interval)
 
     def __str__(self) -> str:

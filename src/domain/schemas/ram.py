@@ -8,7 +8,7 @@ class GetRamResponseSchema(BaseModel):
     RAM information.
 
     Attributes:
-        usage (str): The RAM usage in string format.
+        usage (int): The RAM usage in int format.
     """
 
     usage: float
