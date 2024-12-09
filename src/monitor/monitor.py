@@ -11,6 +11,7 @@ class MonitorTask:
     num_cores: int
     disk_reads: int
     disk_writes: int
+    ram_usage: int
 
     def __init__(self) -> None:
         """
@@ -24,6 +25,7 @@ class MonitorTask:
         self.cpu_percent = [0] * self.num_cores
         self.disk_reads = 0
         self.disk_writes = 0
+        self.ram_usage = 0
 
     def monitor(self):
         """Continuously monitor and store the result in an attribute."""
@@ -31,6 +33,7 @@ class MonitorTask:
             self.cpu_percent = psutil.cpu_percent(percpu=True)
             self.disk_reads = psutil.disk_io_counters()[0]
             self.disk_writes = psutil.disk_io_counters()[1]
+            self.ram_usage = round(psutil.virtual_memory().used/(1024**3),2)
             time.sleep(self.interval)
 
     def __str__(self) -> str:
