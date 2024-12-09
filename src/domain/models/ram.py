@@ -8,7 +8,7 @@ class Ram(BaseModel):
     Representing RAM information.
 
     Attributes:
-        usage (int): The RAM usage in int format.
+        usage (float): The RAM usage in float format.
     """
     
     usage: float
