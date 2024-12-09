@@ -2,6 +2,8 @@
 This module defines a controller class for fetching CPU values from a monitoring task.
 """
 import subprocess
+from monitor import MonitorTask
+from domain.models import Ram
 
 # Controller class to fetch cpu values from monitoring task
 class RamService:
@@ -23,7 +25,7 @@ class RamService:
             ram: The free RAM.
         """
 
-        return RAM(usage = monitor_task.ram_usage)
+        return Ram(usage = monitor_task.ram_usage)
 
     def __str__(self):
         return self.__class__.__name__

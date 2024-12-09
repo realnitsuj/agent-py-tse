@@ -20,5 +20,5 @@ async def get_ram_usage(request: Request) -> GetRamResponseSchema:
     Route to get RAM usage data.
     """
     ram_service = RamService()
-    usage = await ram_service.get_ram()
+    usage = await ram_service.get_ram(request.app.state.monitortask)
     return GetRamResponseSchema(usage=usage)
