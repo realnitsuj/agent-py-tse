@@ -1,0 +1,11 @@
+stages:
+  - test
+
+unit_tests:
+  stage: test
+  image: python:3.11.2
+  script:
+    - pip install -r requirements.dev.txt
+    - pytest
+  only:
+    - dev
