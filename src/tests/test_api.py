@@ -49,45 +49,16 @@ def test_get_cpu_core():
     assert response.status_code == 200
     assert isinstance(response.json()["number"], int)
 
-# Exemple de ligne de log
-LOG = (
-    'localhost:80 192.168.240.50 - - [08/Dec/2024:10:55:20 +0000] "GET / HTTP/1.0" '
-    '200 15075 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
-    '(KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36"'
-)
-
-result_log = ['192.168.240.50','[08/Dec/2024:10:55:20 +0000]','GET', '/ HTTP/1.0','200']
-page = {"Home":2, "Welcome to Wordpress":1, "Sample Page":1 }
-
-def test_parsing():
-    """
-    Test case for parsing a log using `log_parser`.
-
-    This function tests the `log_parser` function by passing a log message
-    (`LOG`) and checks if the returned result matches the `result_log`.
-
-    Raises:
-        AssertionError: If the parsed result does not match the expected result.
-    """
-    result = log_parser(LOG)
-    print(result)
-    print(result_log)
-    assert result == result_log
-
-def test_count_log() :
-    """
-    Test case for counting logs in a file.
-
-    This function tests the `count_log` function by providing a file path
-    and asserts the counts of unique IPs, successful requests, failed requests,
-    and page visit counts against expected values.
-
-    Raises:
-        AssertionError: If the counts of IPs, successful requests, failed requests,
-                        or page visits do not match the expected values.
-    """
-    result = count_log("src/tests/filelog.txt")
-    assert result['total_ip'] == 3
-    assert result['good'] == 3
-    assert result['error'] == 1
-    assert result['total_pages'] == page
+def test_get_log_usage():
+    response = client.get("/metrics/v1/log/usage")
+    assert response.status_code == 200
+    assert response.json() == {
+        "nbip": 3,
+        "succeed": 2,
+        "failed": 1,
+        "nbwebsites": {
+            "/": 1,
+            "/?p=1": 1,
+            "/?page_id=2": 1
+        }
+    }

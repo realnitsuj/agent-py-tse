@@ -17,6 +17,21 @@ from core.config import get_config
 from monitor import MonitorTask
 from contextlib import asynccontextmanager
 import asyncio
+import logging
+from starlette.middleware.base import BaseHTTPMiddleware
+from starlette.requests import Request
+from starlette.responses import Response
+import time
+
+# Configure logging
+logging.basicConfig(filename='src/tests/access.log', level=logging.INFO, format='%(message)s')
+
+class LoggingMiddleware(BaseHTTPMiddleware):
+    async def dispatch(self, request: Request, call_next):
+        log_entry = f'{request.client.host} - - [{time.strftime("%d/%b/%Y:%H:%M:%S %z")}] "{request.method} {request.url.path} {request.scope["http_version"]}" {request.headers.get("user-agent")}'
+        logging.info(log_entry)
+        response = await call_next(request)
+        return response
 
 def init_routers(fastapi: FastAPI) -> None:
     """
@@ -66,26 +81,14 @@ def make_middleware() -> List[Middleware]:
         List[Middleware]: List of FastAPI middleware components.
     """
     middleware = [
-        Middleware(
-            CORSMiddleware,
-            allow_origins=["*"],
-            allow_credentials=True,
-            allow_methods=["*"],
-            allow_headers=["*"],
-        ),
+        Middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"]),
+        Middleware(LoggingMiddleware)  # Ajouter le middleware de journalisation
     ]
     return middleware
 
 
 def create_app() -> FastAPI:
-    """
-    Create and configure the FastAPI application.
-
-    Returns:
-        FastAPI: The configured FastAPI application.
-    """
     config = get_config()
-    # API
     fastapi = FastAPI(
         title=config.title,
         description=config.description,
@@ -99,6 +102,5 @@ def create_app() -> FastAPI:
     init_routers(fastapi)
     init_listeners(fastapi)
     return fastapi
-
 
 app = create_app()

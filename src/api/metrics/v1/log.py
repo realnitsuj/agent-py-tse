@@ -8,14 +8,17 @@ from domain.services import LogService
 log_router = APIRouter()
 
 @log_router.get(
-    "",
+    "/usage",
     response_model=GetLogResponseSchema,
-    # response_model_exclude={"id"},
     responses={"400": {"model": ExceptionResponseSchema}},
 )
-async def get_log(request: Request) -> GetLogResponseSchema:
-   
-    return await LogService().get_log()
-
-
+async def get_log_usage(request: Request) -> GetLogResponseSchema:
+    log_service = LogService()
+    log_data = log_service.count_log()
+    return GetLogResponseSchema(
+        nbip=log_data['total_ip'],
+        succeed=log_data['good'],
+        failed=log_data['error'],
+        nbwebsites=log_data['total_pages']
+    )
 
