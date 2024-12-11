@@ -1,11 +1,10 @@
 """This module defines an exemple of test"""
-import threading
 import pytest
 from fastapi.testclient import TestClient
 from server import app
 from monitor import MonitorTask
-from src.domain.schemas import GetDiskReadsResponseSchema
-from src.domain.schemas import GetDiskWritesResponseSchema
+from domain.schemas.disk import GetDiskReadsResponseSchema
+from domain.schemas.disk import GetDiskWritesResponseSchema
 
 
 class MonitorTaskFake(MonitorTask):
@@ -73,7 +72,6 @@ def test_get_disk_reads(fake_client):
         assert False, f"Le format de la réponse ne correspond pas au schéma attendu. Détails: {e}"
     assert isinstance(response_data["number"], int), "Le champ 'number' doit être un entier"
     assert response_data["number"] >= 0, "Le champ 'number' doit être supérieur ou égal à 0"
-
 
 
 def test_get_disk_writes(fake_client): 
