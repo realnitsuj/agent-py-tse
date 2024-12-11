@@ -4,6 +4,8 @@ import pytest
 from fastapi.testclient import TestClient
 from server import app
 from monitor import MonitorTask
+from src.domain.schemas import GetDiskReadsResponseSchema
+from src.domain.schemas import GetDiskWritesResponseSchema
 
 
 class MonitorTaskFake(MonitorTask):
@@ -58,3 +60,31 @@ def test_get_ram_usage(fake_client):
     # we can test types but not values because they will change at each test.
     assert response.status_code == 200
     assert isinstance(response.json()["usage"], float)
+
+def test_get_disk_reads(fake_client):
+    response = fake_client.get("/metrics/v1/disk/reads")
+    assert response.status_code == 200
+    # Vérifie que la réponse est au bon format
+    response_data = response.json()
+    # Vérifie que la réponse correspond au schéma défini par Pydantic
+    try:
+        GetDiskReadsResponseSchema(**response_data)
+    except Exception as e:
+        assert False, f"Le format de la réponse ne correspond pas au schéma attendu. Détails: {e}"
+    assert isinstance(response_data["number"], int), "Le champ 'number' doit être un entier"
+    assert response_data["number"] >= 0, "Le champ 'number' doit être supérieur ou égal à 0"
+
+
+
+def test_get_disk_writes(fake_client): 
+    response = fake_client.get("/metrics/v1/disk/writes")
+    assert response.status_code == 200
+    # Vérifie que la réponse est au bon format
+    response_data = response.json()
+    # Vérifie que la réponse correspond au schéma défini par Pydantic
+    try:
+        GetDiskWritesResponseSchema(**response_data)
+    except Exception as e:
+        assert False, f"Le format de la réponse ne correspond pas au schéma attendu. Détails: {e}"
+    assert isinstance(response_data["number"], int), "Le champ 'number' doit être un entier"
+    assert response_data["number"] >= 0, "Le champ 'number' doit être supérieur ou égal à 0"
