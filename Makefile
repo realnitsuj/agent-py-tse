@@ -14,7 +14,7 @@ endif
 SRC_DIR = src
 
 test: ## Launch pytest
-	$(PYTHON) -m pytest -s $(SRC_DIR)/tests/test*
+	$(PYTHON) -m pytest -s $(SRC_DIR)/tests
 
 install: ## Install runtime requirements
 	$(PIP) install -r requirements.txt
