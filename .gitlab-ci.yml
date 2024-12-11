@@ -1,5 +1,6 @@
 stages:
   - test
+  - lint
 
 unit_tests:
   stage: test
@@ -7,5 +8,15 @@ unit_tests:
   script:
     - pip install -r requirements.dev.txt
     - pytest
-  only:
-    - dev
+
+lint-job:
+  stage : lint
+  image : python:3.11.2
+  allow_failure: true
+  script :
+    - pip install pylint
+    - pylint 'src/' > lint_out.txt
+  artifacts:
+    paths:
+      - lint_out.txt
+    when: always
