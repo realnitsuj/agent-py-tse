@@ -28,9 +28,10 @@ logging.basicConfig(filename='src/tests/access.log', level=logging.INFO, format=
 
 class LoggingMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next):
-        log_entry = f'{request.client.host} - - [{time.strftime("%d/%b/%Y:%H:%M:%S %z")}] "{request.method} {request.url.path} {request.scope["http_version"]}" {request.headers.get("user-agent")}'
-        logging.info(log_entry)
         response = await call_next(request)
+        status_code = response.status_code
+        log_entry = f'localhost {request.client.host} - - [{time.strftime("%d/%b/%Y:%H:%M:%S %z")}] "{request.method} {request.url.path} HTTP/{request.scope["http_version"]}" {status_code} 0 "-" "{request.headers.get("user-agent", "-")}"'
+        logging.info(log_entry)
         return response
 
 def init_routers(fastapi: FastAPI) -> None:

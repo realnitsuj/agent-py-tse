@@ -1,8 +1,7 @@
-import os
 from typing import Dict, Any
 import apache_log_parser
 
-log_format = '%v %h %l %u %t "%r" %>s %b "%{Referer}i" "%{User-Agent}i"'
+log_format = '%v %h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\"'
 parser = apache_log_parser.make_parser(log_format)
 
 class LogService:
@@ -18,21 +17,24 @@ class LogService:
         try:
             with open(self.log_file, 'r') as file:
                 for line in file:
-                    log_data = parser(line)
-                    ip = log_data['remote_host']
-                    status = log_data['status']
-                    request_url = log_data['request_url']
+                    try:
+                        log_data = parser(line)
+                        ip = log_data['remote_host']
+                        status = log_data['status']
+                        request_url = log_data.get('request_url_path', '/')  # Get path or default to '/'
 
-                    unique_ips.add(ip)
-                    if status == '404':
-                        cpt_404 += 1
-                    elif status == '200':
-                        cpt_200 += 1
+                        unique_ips.add(ip)
+                        if status == '404':
+                            cpt_404 += 1
+                        elif status == '200':
+                            cpt_200 += 1
 
-                    if request_url in page_visits:
-                        page_visits[request_url] += 1
-                    else:
-                        page_visits[request_url] = 1
+                        if request_url in page_visits:
+                            page_visits[request_url] += 1
+                        else:
+                            page_visits[request_url] = 1
+                    except apache_log_parser.LineDoesntMatchException:
+                        continue  # Skip malformed lines
 
             return {
                 'total_ip': len(unique_ips),
@@ -41,9 +43,5 @@ class LogService:
                 'total_pages': page_visits
             }
 
-        except FileNotFoundError as e:
-            error_message = f"Le fichier {self.log_file} n'a pas été trouvé. Erreur : {e}"
-            with open('erreur.log', 'a') as error_file:
-                error_file.write(error_message + '\n')
-
+        except FileNotFoundError:
             return {'total_ip': 0, 'good': 0, 'error': 0, 'total_pages': {}}
