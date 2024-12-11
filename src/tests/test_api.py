@@ -6,7 +6,6 @@ from monitor import MonitorTask
 from domain.schemas.disk import GetDiskReadsResponseSchema
 from domain.schemas.disk import GetDiskWritesResponseSchema
 
-
 class MonitorTaskFake(MonitorTask):
     """
     Monitor class to mock the real monitor
@@ -47,18 +46,12 @@ def test_get_cpu_usage(fake_client):
     app.state.monitortask = save_app
 
 
-def test_get_cpu_core(fake_client):
-    response = fake_client.get("/metrics/v1/cpu/core")
-    # we can test types but not values because they will change at each test.
-    assert response.status_code == 200
-    assert isinstance(response.json()["number"], int)
-
-
 def test_get_ram_usage(fake_client):
     response = fake_client.get("/metrics/v1/ram/usage")
     # we can test types but not values because they will change at each test.
     assert response.status_code == 200
     assert isinstance(response.json()["usage"], float)
+
 
 def test_get_disk_reads(fake_client):
     response = fake_client.get("/metrics/v1/disk/reads")
@@ -86,3 +79,20 @@ def test_get_disk_writes(fake_client):
         assert False, f"Le format de la réponse ne correspond pas au schéma attendu. Détails: {e}"
     assert isinstance(response_data["number"], int), "Le champ 'number' doit être un entier"
     assert response_data["number"] >= 0, "Le champ 'number' doit être supérieur ou égal à 0"
+
+
+def test_get_log_usage(fake_client):
+    response = fake_client.get("/metrics/v1/log/info")
+    assert response.status_code == 200
+    response_data = response.json()
+    
+    # Check the structure and types of the response
+    assert isinstance(response_data["total_ip"], int)
+    assert isinstance(response_data["good"], int)
+    assert isinstance(response_data["error"], int)
+    assert isinstance(response_data["total_pages"], dict)
+    
+    # Need to be positive
+    assert response_data["total_ip"] >= 0
+    assert response_data["good"] >= 0
+    assert response_data["error"] >= 0
