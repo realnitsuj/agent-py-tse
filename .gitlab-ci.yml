@@ -1,6 +1,7 @@
 stages:
   - test
   - lint
+  - coverage
 
 default:
   image: python:3.11.2
@@ -13,12 +14,21 @@ unit_tests:
     - pytest
 
 lint-job:
-  stage : lint
+  stage: lint
   allow_failure: true
-  script :
+  script:
     - pip install pylint
-    - pylint 'src/' --fail-under 8 --jobs 0 --max-line-length 200 > lint_out.txt
+    - pylint 'src/' --fail-under 8 --jobs 0 --max-line-length 200
+
+coverage-job:
+  stage: coverage
+  coverage: '/TOTAL.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
+  script:
+    - pip install coverage
+    - coverage run -m pytest
+    - coverage report -m
+    - coverage xml
   artifacts:
     paths:
-      - lint_out.txt
+      - coverage.xml
     when: always

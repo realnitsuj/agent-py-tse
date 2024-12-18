@@ -10,5 +10,4 @@ class Ram(BaseModel):
     Attributes:
         usage (float): The RAM usage in float format.
     """
-    
     usage: float
