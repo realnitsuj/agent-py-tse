@@ -1,6 +1,7 @@
 stages:
   - test
   - lint
+  - coverage
 
 default:
   image: python:3.11.2
@@ -22,3 +23,14 @@ lint-job:
     paths:
       - lint_out.txt
     when: always
+
+coverage-job:
+  stage : coverage
+  script:
+    - pip install coverage
+    - coverage run -m pytest
+    - coverage report
+    - coverage html
+  artifacts:
+    paths:
+      - htmlcov/
