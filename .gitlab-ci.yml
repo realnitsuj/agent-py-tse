@@ -25,7 +25,4 @@ coverage-job:
   script:
     - pip install coverage
     - coverage run -m pytest
-    - coverage report -m > cov_out.txt
-  artifacts:
-    paths:
-      - cov_out.txt
+    - coverage report -m
