@@ -1,3 +1,10 @@
+"""
+This module contains the LogService class which is responsible for reading the log file and counting the number of unique IPs,
+the number of 404 and 200 status codes, and the number of visits to each page.
+
+The LogService class uses the apache_log_parser library to parse the log file and extract the required information.
+"""
+
 from typing import Dict, Any
 import apache_log_parser
 
@@ -5,17 +12,27 @@ log_format = '%v %h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\"'
 parser = apache_log_parser.make_parser(log_format)
 
 class LogService:
+    """
+    LogService class is responsible for reading the log file and counting the number of unique IPs,
+    the number of 404 and 200 status codes, and the number of visits to each page.
+    """
     def __init__(self):
         self.log_file = "src/tests/access.log"
 
     def count_log(self) -> Dict[str, Any]:
+        """
+        Count the number of unique IPs, the number of 404 and 200 status codes, and the number of visits to each page.
+
+        Returns:
+            Dict[str, Any]: A dictionary containing the log information.
+        """
         unique_ips = set()
         page_visits = {}
         cpt_404 = 0
         cpt_200 = 0
 
         try:
-            with open(self.log_file, 'r') as file:
+            with open(self.log_file, 'r', encoding="utf-8") as file:
                 for line in file:
                     try:
                         log_data = parser(line)

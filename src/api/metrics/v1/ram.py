@@ -17,5 +17,5 @@ ram_router = APIRouter()
 async def get_ram_usage(request: Request) -> GetRamResponseSchema:
     """
     Route to get RAM usage data.
-    """    
+    """
     return GetRamResponseSchema(usage=request.app.state.monitortask.ram_usage)
