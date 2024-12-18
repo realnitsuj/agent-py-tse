@@ -1,6 +1,7 @@
 stages:
   - test
   - lint
+  - coverage
 
 default:
   image: python:3.11.2
@@ -17,8 +18,18 @@ lint-job:
   allow_failure: true
   script :
     - pip install pylint
-    - pylint 'src/' --fail-under 8 --jobs 0 --max-line-length 200 > lint_out.txt
+    - pylint 'src/' --fail-under 8 --jobs 0 --max-line-length 200 --output lint_out.txt
   artifacts:
     paths:
       - lint_out.txt
     when: always
+
+coverage-job:
+  stage : coverage
+  script:
+    - pip install coverage
+    - coverage run -m pytest
+    - coverage report -m > cov_out.txt
+  artifacts:
+    paths:
+      - cov_out.txt
