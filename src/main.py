@@ -18,7 +18,7 @@ from core.config import get_config
     is_flag=True,
     default=False,
 )
-def main(env: str, debug: bool):
+def main(debug: bool = False, env: str = "prod"):
     """
     Start main function.
 
@@ -26,6 +26,7 @@ def main(env: str, debug: bool):
         env (str): The environment name.
         debug (bool): Debug mode flag.
     """
+
     # Inject click option in envionment variable for config
     os.environ["AGENT_ENV"] = env
     os.environ["AGENT_DEBUG"] = str(debug)
