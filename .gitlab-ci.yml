@@ -27,11 +27,9 @@ lint-job:
 coverage-job:
   stage : coverage
   script:
-    - pip install coverage coverage-badge
+    - pip install coverage
     - coverage run -m pytest
     - coverage report -m > cov_out.txt
-    - coverage-badge > public/coverage.svg
   artifacts:
     paths:
       - cov_out.txt
-      - public/coverage.svg
