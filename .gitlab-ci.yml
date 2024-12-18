@@ -26,3 +26,8 @@ coverage-job:
     - pip install coverage
     - coverage run -m pytest
     - coverage report -m
+    - coverage xml
+  artifacts:
+    paths:
+      - coverage.xml
+    when: always
