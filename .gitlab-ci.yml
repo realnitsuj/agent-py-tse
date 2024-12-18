@@ -7,6 +7,11 @@ default:
   image: python:3.11.2
   before_script:
     - pip install -r requirements.dev.txt
+    - mkdir public
+  artifacts:
+    paths:
+      - public
+
 
 unit_tests:
   stage: test
@@ -34,4 +39,3 @@ coverage-job:
   artifacts:
     paths:
       - cov_out.txt
-      - public/coverage.svg
