@@ -5,33 +5,43 @@ It initializes the FastAPI app, sets up routers, event listeners, and exception 
 creates a monitoring thread for fetching metrics.
 """
 import threading
+import logging
+import time
 from typing import List
+from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.middleware import Middleware
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from starlette.middleware.base import BaseHTTPMiddleware
 from api import router
 from api.default.default import default_router
 from core.exceptions import CustomException
 from core.config import get_config
 from monitor import MonitorTask
-from contextlib import asynccontextmanager
-import asyncio
-import logging
-from starlette.middleware.base import BaseHTTPMiddleware
-from starlette.requests import Request
-from starlette.responses import Response
-import time
 
 # Configure logging
 logging.basicConfig(filename='src/tests/access.log', level=logging.INFO, format='%(message)s')
 
 class LoggingMiddleware(BaseHTTPMiddleware):
+    """
+    Middleware to log requests to the server.
+
+    Args:
+        BaseHTTPMiddleware: The base class for HTTP middleware components.
+
+    Returns:
+        BaseHTTPMiddleware: The middleware component for logging requests.
+    """
     async def dispatch(self, request: Request, call_next):
         response = await call_next(request)
         status_code = response.status_code
-        log_entry = f'localhost {request.client.host} - - [{time.strftime("%d/%b/%Y:%H:%M:%S %z")}] "{request.method} {request.url.path} HTTP/{request.scope["http_version"]}" {status_code} 0 "-" "{request.headers.get("user-agent", "-")}"'
+
+        log_entry = f'localhost {request.client.host} - - \
+        [{time.strftime("%d/%b/%Y:%H:%M:%S %z")}] "{request.method} {request.url.path} \
+        HTTP/{request.scope["http_version"]}" {status_code} 0 "-" "{request.headers.get("user-agent", "-")}"' 
         logging.info(log_entry)
+
         return response
 
 def init_routers(fastapi: FastAPI) -> None:
@@ -82,13 +92,25 @@ def make_middleware() -> List[Middleware]:
         List[Middleware]: List of FastAPI middleware components.
     """
     middleware = [
-        Middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"]),
+        Middleware(
+            CORSMiddleware,
+            allow_origins=["*"], 
+            allow_credentials=True, 
+            allow_methods=["*"], 
+            allow_headers=["*"]    
+        ),
         Middleware(LoggingMiddleware)  # Ajouter le middleware de journalisation
     ]
     return middleware
 
 
 def create_app() -> FastAPI:
+    """
+    Create a FastAPI application with routers, event listeners, and middleware.
+
+    Returns:
+        FastAPI: The FastAPI application.
+    """
     config = get_config()
     fastapi = FastAPI(
         title=config.title,
