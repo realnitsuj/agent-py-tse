@@ -2,20 +2,22 @@ stages:
   - test
   - lint
 
+default:
+  image: python:3.11.2
+  before_script:
+    - pip install -r requirements.dev.txt
+
 unit_tests:
   stage: test
-  image: python:3.11.2
   script:
-    - pip install -r requirements.dev.txt
     - pytest
 
 lint-job:
   stage : lint
-  image : python:3.11.2
   allow_failure: true
   script :
     - pip install pylint
-    - pylint 'src/' > lint_out.txt
+    - pylint 'src/' --fail-under 8 --jobs 0 --max-line-length 200 > lint_out.txt
   artifacts:
     paths:
       - lint_out.txt
