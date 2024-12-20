@@ -4,7 +4,7 @@ stages:
   - coverage
 
 default:
-  image: python-ci-agent
+  image: devops.telecomste.fr:5050/printerfaceadmin/2024-25/group4/agent:python-ci-agent
 
 unit_tests:
   stage: test
