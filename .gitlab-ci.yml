@@ -26,8 +26,8 @@ coverage-job:
   script:
     - pip install coverage
     - coverage run -m pytest
-    - coverage report -m
     - coverage xml
+    - coverage report -m --fail-under=80
   artifacts:
     paths:
       - coverage.xml
