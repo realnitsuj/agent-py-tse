@@ -1,10 +1,17 @@
+variables:
+  CI_REGISTRY_IMAGE: devops.telecomste.fr:5050/printerfaceadmin/2024-25/group4/agent:${CI_COMMIT_SHORT_SHA}
+  DOCKER_HOST: tcp://docker:2375/
+  DOCKER_DRIVER: overlay2
+  DOCKER_TLS_CERTDIR: ""
+
 stages:
   - test
   - lint
   - coverage
+  - build
 
 default:
-  image: devops.telecomste.fr:5050/printerfaceadmin/2024-25/group4/agent:python-ci-agent
+  image: devops.telecomste.fr:5050/printerfaceadmin/2024-25/group4/agent:ci-test
 
 unit_tests:
   stage: test
@@ -15,14 +22,12 @@ lint-job:
   stage: lint
   allow_failure: true
   script:
-    - pip install pylint
     - pylint 'src/' --fail-under 8 --jobs 0 --max-line-length 200
 
 coverage-job:
   stage: coverage
   coverage: '/TOTAL.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
   script:
-    - pip install coverage
     - coverage run -m pytest
     - coverage xml
     - coverage report -m --fail-under=80
@@ -30,3 +35,18 @@ coverage-job:
     paths:
       - coverage.xml
     when: always
+
+build:
+  stage: build
+  image: docker:latest
+  only: 
+    - main
+  services:
+    - name: docker:dind
+      entrypoint: ["env", "-u", "DOCKER_HOST"]
+      command: ["dockerd-entrypoint.sh"]
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
+  script:
+    - docker build --pull -t "$CI_REGISTRY_IMAGE" .
+    - docker push "$CI_REGISTRY_IMAGE"
