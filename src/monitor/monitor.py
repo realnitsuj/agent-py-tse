@@ -33,7 +33,7 @@ class MonitorTask:
             self.cpu_percent = psutil.cpu_percent(percpu=True)
             self.disk_reads = psutil.disk_io_counters()[0]
             self.disk_writes = psutil.disk_io_counters()[1]
-            self.ram_usage = round(psutil.virtual_memory().used/(1024**3),2)
+            self.ram_usage = round((psutil.virtual_memory().total - psutil.virtual_memory().available) / (1024**3), 2) # pour obtenir une valeur plus proche de la mémoire totale utilisée
             time.sleep(self.interval)
 
     def __str__(self) -> str:
