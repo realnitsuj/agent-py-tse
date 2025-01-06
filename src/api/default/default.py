@@ -4,19 +4,20 @@ This module defines API default routes for a router.
 These routes handle health checks and basic information requests.
 """
 from fastapi import APIRouter, Response, Request
+from fastapi.responses import JSONResponse
 
 default_router = APIRouter()
 
 
 @default_router.get("/health")
-async def health() -> Response:
+async def health() -> JSONResponse:
     """
     Health check route to indicate the service is running properly.
 
     Returns:
-        Response: A response with a 200 status code.
+        JSONResponse: A response with a 200 status code and health status.
     """
-    return Response(status_code=200)
+    return JSONResponse(content={"status": "running"}, status_code=200)
 
 
 @default_router.get("/")
