@@ -12,7 +12,7 @@ class GetDiskReadsResponseSchema(BaseModel):
         number (int): The number of disk reads.
     """
 
-    number: int
+    reads: int
 
 
 class GetDiskWritesResponseSchema(BaseModel):
@@ -23,4 +23,4 @@ class GetDiskWritesResponseSchema(BaseModel):
         number (int): The number of disk reads.
     """
 
-    number: int
+    writes: int
