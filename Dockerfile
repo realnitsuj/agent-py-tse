@@ -1,10 +1,11 @@
+# Use base image python:3-slim (based on debian)
 FROM python:3-slim
 
 # Copy the source code
 COPY . .
 
 # Install dependencies
-RUN pip install --no-cache-dir pylint coverage -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
 
 # Expose the port
 EXPOSE 8000
