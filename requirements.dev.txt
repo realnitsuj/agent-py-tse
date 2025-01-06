@@ -3,4 +3,5 @@ uvicorn
 click
 pytest
 psutil
+httpx
 apache_log_parser

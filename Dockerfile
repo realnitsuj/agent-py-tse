@@ -7,7 +7,7 @@ COPY . .
 RUN pip install --no-cache-dir pylint coverage -r requirements.txt
 
 # Expose the port
-EXPOSE 8080
+EXPOSE 8000
 
 # Add the entrypoint
 ENTRYPOINT ["python", "src/main.py"]
