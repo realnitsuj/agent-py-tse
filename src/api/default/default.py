@@ -5,6 +5,7 @@ These routes handle health checks and basic information requests.
 """
 from fastapi import APIRouter, Response, Request
 from fastapi.responses import JSONResponse
+import socket
 
 default_router = APIRouter()
 
@@ -45,3 +46,18 @@ def last_version(request: Request) -> Response:
     return Response(
         content=f'{{"version": "{request.app.state.version}"}}', status_code=200
     )
+
+@default_router.get("/hostname")
+def hostname(request: Request) -> Response:
+    """
+    Route to get the application's version.
+
+    Args:
+        request (Request): The incoming request.
+
+    Returns:
+        Response: A response containing the application's version and a 200 status code.
+    """
+
+    return Response(content='{"hostname": ' + socket.gethostname() +'}', status_code=200)
+    
