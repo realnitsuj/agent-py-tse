@@ -8,7 +8,7 @@ COPY . .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Expose the port
-EXPOSE 8000
+EXPOSE 8080
 
 # Add the entrypoint
 ENTRYPOINT ["python", "src/main.py"]
