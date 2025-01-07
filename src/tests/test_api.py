@@ -103,8 +103,8 @@ def test_get_disk_reads(fake_client):
         GetDiskReadsResponseSchema(**response_data)
     except Exception as e:
         assert False, f"Le format de la réponse ne correspond pas au schéma attendu. Détails: {e}"
-    assert isinstance(response_data["number"], int), "Le champ 'number' doit être un entier"
-    assert response_data["number"] >= 0, "Le champ 'number' doit être supérieur ou égal à 0"
+    assert isinstance(response_data["reads"], int), "Le champ 'reads' doit être un entier"
+    assert response_data["reads"] >= 0, "Le champ 'reads' doit être supérieur ou égal à 0"
 
 
 def test_get_disk_writes(fake_client):
@@ -126,8 +126,8 @@ def test_get_disk_writes(fake_client):
         GetDiskWritesResponseSchema(**response_data)
     except Exception as e:
         assert False, f"Le format de la réponse ne correspond pas au schéma attendu. Détails: {e}"
-    assert isinstance(response_data["number"], int), "Le champ 'number' doit être un entier"
-    assert response_data["number"] >= 0, "Le champ 'number' doit être supérieur ou égal à 0"
+    assert isinstance(response_data["writes"], int), "Le champ 'writes' doit être un entier"
+    assert response_data["writes"] >= 0, "Le champ 'writes' doit être supérieur ou égal à 0"
 
 
 def test_get_log_usage(fake_client):

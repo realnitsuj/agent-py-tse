@@ -9,8 +9,8 @@ class Disk(BaseModel):
     Pydantic data model for representing disk information.
 
     Attributes:
-        reads (int): The number of disk reading.
-        writes (int): The number of disk writing.
+        reads (int): The reads of disk reading.
+        writes (int): The writes of disk writing.
     """
 
     reads: int

@@ -5,7 +5,7 @@ Each router is a FastAPI `APIRouter` instance that defines the routes for a spec
 The routers are then included in the main FastAPI application in the `server` module.
 """
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter
 from domain.schemas import ExceptionResponseSchema
 from domain.schemas.log import GetLogInfoSchema
 from domain.services import LogService
