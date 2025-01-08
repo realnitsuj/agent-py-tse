@@ -38,6 +38,8 @@ coverage-job:
 build:
   stage: build
   image: docker:latest
+  only: 
+    - main
   services:
     - name: docker:dind
       entrypoint: ["env", "-u", "DOCKER_HOST"]
