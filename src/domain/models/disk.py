@@ -15,3 +15,6 @@ class Disk(BaseModel):
 
     reads: int
     writes: int
+    usage: float
+    total: float
+    percent: float

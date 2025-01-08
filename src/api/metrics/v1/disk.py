@@ -7,6 +7,7 @@ from domain.schemas import (
     ExceptionResponseSchema,
     GetDiskReadsResponseSchema,
     GetDiskWritesResponseSchema,
+    GetDiskUsageResponseSchema,
 )
 
 disk_router = APIRouter()
@@ -36,3 +37,15 @@ async def get_disk_writes(request: Request) -> GetDiskWritesResponseSchema:
     """
     usage = await DiskService().get_disk(request.app.state.monitortask)
     return GetDiskWritesResponseSchema(writes=usage.writes)
+
+@disk_router.get(
+    "/usage", 
+    response_model=GetDiskUsageResponseSchema,
+    responses={"400": {"model": ExceptionResponseSchema}},
+)
+async def get_disk_usage(request: Request) -> GetDiskUsageResponseSchema:
+    """
+    Route to get disk usage.
+    """
+    usage_service = await DiskService().get_disk(request.app.state.monitortask)
+    return GetDiskUsageResponseSchema(usage=usage_service.usage, total=usage_service.total, percent=usage_service.percent)

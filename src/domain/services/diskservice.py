@@ -24,7 +24,7 @@ class DiskService:
         Returns:
             Disk: A Disk object containing disk values.
         """
-        return Disk(reads=monitor_task.disk_reads, writes=monitor_task.disk_writes)
+        return Disk(reads=monitor_task.disk_reads, writes=monitor_task.disk_writes, usage=monitor_task.disk_usage, total=monitor_task.disk_total, percent=monitor_task.disk_percent)
 
     def __str__(self):
         return self.__class__.__name__
