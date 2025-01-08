@@ -26,3 +26,23 @@ class GetCpuCoreResponseSchema(BaseModel):
     """
 
     number: int
+
+class GetCpuNameResponseSchema(BaseModel):
+    """
+    Pydantic data model for the response schema representing CPU name.
+
+    Attributes:
+        name (str): CPU name.
+    """
+
+    name: str
+
+class GetCpuFreqResponseSchema(BaseModel):
+    """
+    Pydantic data model for the response schema representing CPU frequency.
+
+    Attributes:
+        freq (int): CPU frequency, in MHz.
+    """
+
+    freq: float

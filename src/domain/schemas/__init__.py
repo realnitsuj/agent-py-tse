@@ -1,5 +1,5 @@
 from pydantic import BaseModel
-from .cpu import GetCpuResponseSchema, GetCpuCoreResponseSchema
+from .cpu import GetCpuResponseSchema, GetCpuCoreResponseSchema, GetCpuNameResponseSchema, GetCpuFreqResponseSchema
 from .ram import GetRamResponseSchema
 from .disk import GetDiskReadsResponseSchema, GetDiskWritesResponseSchema, GetDiskUsageResponseSchema
 
@@ -11,6 +11,8 @@ class ExceptionResponseSchema(BaseModel):
 __all__ = [
     "GetCpuResponseSchema",
     "GetCpuCoreResponseSchema",
+    "GetCpuNameResponseSchema",
+    "GetCpuFreqResponseSchema",
     "GetRamResponseSchema",
     "GetDiskReadsWritesResponseSchema",
     "GetDiskUsageResponseSchema",
