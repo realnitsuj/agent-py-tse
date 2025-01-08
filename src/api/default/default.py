@@ -47,17 +47,16 @@ def last_version(request: Request) -> Response:
         content=f'{{"version": "{request.app.state.version}"}}', status_code=200
     )
 
+
 @default_router.get("/hostname")
-def hostname(request: Request) -> Response:
+def hostname(request: Request) -> JSONResponse:
     """
-    Route to get the application's version.
+    Route to get the hostname of the system.
 
     Args:
         request (Request): The incoming request.
 
     Returns:
-        Response: A response containing the application's version and a 200 status code.
+        JSONResponse: A JSON response containing the hostname.
     """
-
-    return Response(content='{"hostname": ' + socket.gethostname() +'}', status_code=200)
-    
+    return JSONResponse(content={"hostname": socket.gethostname()})
