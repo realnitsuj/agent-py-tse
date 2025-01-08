@@ -1,6 +1,7 @@
 """This module defines a `MonitorTask` class for monitoring metrics on a host."""
 import time
 import psutil
+from psutil._common import bytes2human
 
 
 class MonitorTask:
@@ -11,6 +12,9 @@ class MonitorTask:
     num_cores: int
     disk_reads: int
     disk_writes: int
+    disk_usage: int
+    disk_total: int
+    disk_percent: float
     ram_usage: int
 
     def __init__(self) -> None:
@@ -25,6 +29,9 @@ class MonitorTask:
         self.cpu_percent = [0] * self.num_cores
         self.disk_reads = 0
         self.disk_writes = 0
+        self.disk_usage = 0
+        self.disk_total = 0
+        self.disk_percent = 0
         self.ram_usage = 0
 
     def monitor(self):
@@ -33,6 +40,9 @@ class MonitorTask:
             self.cpu_percent = psutil.cpu_percent(percpu=True)
             self.disk_reads = psutil.disk_io_counters()[0]
             self.disk_writes = psutil.disk_io_counters()[1]
+            self.disk_usage = bytes2human(psutil.disk_usage("/").used)[:-1]
+            self.disk_total = bytes2human(psutil.disk_usage("/").total)[:-1]
+            self.disk_percent = psutil.disk_usage("/").percent
             self.ram_usage = round((psutil.virtual_memory().total - psutil.virtual_memory().available) / (1024**3), 2) # pour obtenir une valeur plus proche de la mémoire totale utilisée
             time.sleep(self.interval)
 

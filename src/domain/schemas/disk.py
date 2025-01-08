@@ -24,3 +24,17 @@ class GetDiskWritesResponseSchema(BaseModel):
     """
 
     writes: int
+
+class GetDiskUsageResponseSchema(BaseModel):
+    """
+    Pydantic data model for the response schema representing disk usage informations.
+
+    Attributes:
+        usage (int): The number of bytes used.
+        total (int): The number of total bytes.
+        percent (float): The percent of disk used.
+    """
+
+    usage: float
+    total: float
+    percent: float
