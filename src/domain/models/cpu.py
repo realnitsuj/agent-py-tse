@@ -16,5 +16,3 @@ class Cpu(BaseModel):
 
     id: int
     usage: str
-    name: str
-    freq: float

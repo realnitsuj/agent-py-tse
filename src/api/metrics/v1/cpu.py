@@ -65,7 +65,7 @@ async def get_cpu_name(request: Request) -> GetCpuNameResponseSchema:
         request (Request): The incoming request.
 
     Returns:
-        int: number of cpu core.
+        name: the CPU name.
     """
     return GetCpuNameResponseSchema(name=request.app.state.monitortask.cpu_name)
 
@@ -82,6 +82,6 @@ async def get_cpu_freq(request: Request) -> GetCpuFreqResponseSchema:
         request (Request): The incoming request.
 
     Returns:
-        int: number of cpu core.
+        freq: the current CPU frequency (average of every threads).
     """
     return GetCpuFreqResponseSchema(freq=request.app.state.monitortask.cpu_freq)
