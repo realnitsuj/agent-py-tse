@@ -3,6 +3,7 @@ import time
 import psutil
 from psutil._common import bytes2human
 import platform
+from pprint import pprint as pp
 
 class MonitorTask:
     """A class for monitoring metrics."""
@@ -37,6 +38,7 @@ class MonitorTask:
         self.disk_total = 0
         self.disk_percent = 0
         self.ram_usage = 0
+        self.process = None
 
     def monitor(self):
         """Continuously monitor and store the result in an attribute."""
@@ -49,6 +51,7 @@ class MonitorTask:
             self.disk_total = bytes2human(psutil.disk_usage("/").total)[:-1]
             self.disk_percent = psutil.disk_usage("/").percent
             self.ram_usage = round((psutil.virtual_memory().total - psutil.virtual_memory().available) / (1024**3), 2) # pour obtenir une valeur plus proche de la mémoire totale utilisée
+            self.process = pp([(p.pid, p.info['name'], sum(p.info['cpu_times']), p.info['memory_info'].rss) for p in sorted(psutil.process_iter(['name', 'cpu_times', 'memory_info']), key=lambda p: sum(p.info['cpu_times'][:2]))])
             time.sleep(self.interval)
 
     def __str__(self) -> str:

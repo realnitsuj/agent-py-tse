@@ -16,5 +16,6 @@ __all__ = [
     "GetRamResponseSchema",
     "GetDiskReadsWritesResponseSchema",
     "GetDiskUsageResponseSchema",
+    "GetProcessResponseSchema",
     "ExceptionResponseSchema",
 ]
