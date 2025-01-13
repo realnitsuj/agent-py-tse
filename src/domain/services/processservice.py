@@ -26,9 +26,9 @@ class ProcessService:
             List[Process]: A list of Process objects containing Process values.
         """
         processlist = []
-        for core, usage in enumerate(monitor_task.process):
-            processlist.append(Process(pid=pid, name=info['name'], cpu_cons=info['cpu_times'], ram_cons=info['memory_info'].rss))
-        return Processlist
+        for index, process in enumerate(monitor_task.process):
+            processlist.append(Process(pid=process[0], name=process[1], cpu_cons=process[2], ram_cons=process[3]))
+        return processlist
 
     def __str__(self):
         return self.__class__.__name__
