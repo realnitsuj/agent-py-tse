@@ -7,9 +7,11 @@ The services are used to interact with the data sources and perform business log
 from .cpuservice import CpuService
 from .logservice import LogService
 from .diskservice import DiskService
+from .processservice import ProcessService
 
 __all__ = [
     "CpuService",
     "DiskService",
     "LogService",
+    "ProcessService",
 ]
