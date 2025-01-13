@@ -54,11 +54,12 @@ class MonitorTask:
             self.disk_percent = psutil.disk_usage("/").percent
             self.ram_usage = round((psutil.virtual_memory().total - psutil.virtual_memory().available) / (1024**3), 2) # pour obtenir une valeur plus proche de la mémoire totale utilisée
             self.load = psutil.getloadavg()
-            self.process = [(p.pid, p.info['name'], sum(p.info['cpu_times']), p.info['memory_info'].rss)
-                for p in sorted(psutil.process_iter(['name', 'cpu_times', 'memory_info']),
-                key=lambda p: (sum(p.info['cpu_times'][:2]),
-                p.info['memory_info'].rss),
-                reverse=True)]
+            self.process = []
+            for p in psutil.process_iter(['name', 'cpu_times', 'memory_info']):
+                
+                if p.info['cpu_times'] and p.info['memory_info']:
+                    self.process.append((p.pid, p.info['name'], sum(p.info['cpu_times']), p.info['memory_info'].rss))
+            self.process.sort(key=lambda p: (p[2], p[3]), reverse=True)
             time.sleep(self.interval)
 
     def __str__(self) -> str:
