@@ -7,6 +7,8 @@ from domain.schemas import (
     ExceptionResponseSchema,
     GetCpuResponseSchema,
     GetCpuCoreResponseSchema,
+    GetCpuNameResponseSchema,
+    GetCpuFreqResponseSchema,
 )
 from domain.services import CpuService
 
@@ -49,3 +51,37 @@ async def get_core_number(request: Request) -> GetCpuCoreResponseSchema:
         int: number of cpu core.
     """
     return GetCpuCoreResponseSchema(number=request.app.state.monitortask.num_cores)
+
+@cpu_router.get(
+    "/name",
+    response_model=GetCpuNameResponseSchema,
+    responses={"400": {"model": ExceptionResponseSchema}},
+)
+async def get_cpu_name(request: Request) -> GetCpuNameResponseSchema:
+    """
+    Route to get the CPU name.
+
+    Args:
+        request (Request): The incoming request.
+
+    Returns:
+        name: the CPU name.
+    """
+    return GetCpuNameResponseSchema(name=request.app.state.monitortask.cpu_name)
+
+@cpu_router.get(
+    "/freq",
+    response_model=GetCpuFreqResponseSchema,
+    responses={"400": {"model": ExceptionResponseSchema}},
+)
+async def get_cpu_freq(request: Request) -> GetCpuFreqResponseSchema:
+    """
+    Route to get the current frequency of CPU.
+
+    Args:
+        request (Request): The incoming request.
+
+    Returns:
+        freq: the current CPU frequency (average of every threads).
+    """
+    return GetCpuFreqResponseSchema(freq=request.app.state.monitortask.cpu_freq)
