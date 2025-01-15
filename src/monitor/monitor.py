@@ -18,6 +18,8 @@ class MonitorTask:
     disk_total: int
     disk_percent: float
     ram_usage: int
+    process: list[tuple[int, str, float, float]]
+    load: tuple[float, float, float]
 
     def __init__(self) -> None:
         """
@@ -37,6 +39,8 @@ class MonitorTask:
         self.disk_total = 0
         self.disk_percent = 0
         self.ram_usage = 0
+        self.load = (0, 0, 0)
+        self.process = [(0, "", 0, 0)]
 
     def monitor(self):
         """Continuously monitor and store the result in an attribute."""
@@ -49,6 +53,13 @@ class MonitorTask:
             self.disk_total = bytes2human(psutil.disk_usage("/").total)[:-1]
             self.disk_percent = psutil.disk_usage("/").percent
             self.ram_usage = round((psutil.virtual_memory().total - psutil.virtual_memory().available) / (1024**3), 2) # pour obtenir une valeur plus proche de la mémoire totale utilisée
+            self.load = psutil.getloadavg()
+            self.process = []
+            for p in psutil.process_iter(['name', 'cpu_times', 'memory_info']):
+                
+                if p.info['cpu_times'] and p.info['memory_info']:
+                    self.process.append((p.pid, p.info['name'], sum(p.info['cpu_times']), p.info['memory_info'].rss))
+            self.process.sort(key=lambda p: (p[2], p[3]), reverse=True)
             time.sleep(self.interval)
 
     def __str__(self) -> str:
